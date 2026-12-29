@@ -221,11 +221,12 @@ slides_data = [
                 "tip": "Odbiór auta na BKK pozwala wjechać od razu na autostradę obwodową i ominąć korki!"
             },
             {
-                "time": "08:15",
+                "time": "08:00",
                 "title": "Odbiór samochodu & Start trasy na zachód",
-                "desc": "Formalności w wypożyczalni (wymagane Międzynarodowe Prawo Jazdy Konwencja 1949 r., paszport, karta kredytowa). Ruszamy w trasę!",
+                "desc": "Odbiór: wtorek, 12 stycznia o 08:00 • Biuro otwarte 00:01–23:59 (hala przylotów między wyjściami 7 i 8). Wymagane: Międzynarodowe Prawo Jazdy (Konwencja 1949), paszport i karta kredytowa.",
+                "address": "Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540",
                 "price": "Wynajem auta",
-                "query": "Suvarnabhumi Airport Car Rental",
+                "query": "Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540",
                 "tip": "Ruch lewostronny – automatyczna skrzynia biegów bardzo ułatwia jazdę."
             },
             {
@@ -359,9 +360,10 @@ slides_data = [
             {
                 "time": "12:00",
                 "title": "Zwrot samochodu na lotnisku BKK",
-                "desc": "Oddanie kluczyków w wypożyczalni, szybki protokół zwrotu i przejście schodami ruchomymi do hali odlotów krajowych.",
+                "desc": "Zwrot samochodu do godz. 13:00 (czwartek, 14 stycznia) • Biuro otwarte 00:01–23:59 (hala przylotów między wyjściami 7 i 8). Szybki protokół zwrotu i przejście do hali odlotów.",
+                "address": "Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540",
                 "price": "Rozliczenie wypożyczalni",
-                "query": "Suvarnabhumi Airport Car Rental",
+                "query": "Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540",
                 "tip": "Zatankujcie auto do pełna na stacji benzynowej tuż przed lotniskiem."
             },
             {
@@ -1519,8 +1521,8 @@ html_head = """<!DOCTYPE html>
     .camera-badge {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 14px;
       font-size: 12px;
       line-height: 1.45;
@@ -1531,34 +1533,87 @@ html_head = """<!DOCTYPE html>
 
     .camera-badge strong {
       font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    .camera-badge .camera-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .camera-badge .camera-icon-wrap svg {
+      width: 17px;
+      height: 17px;
     }
 
     .camera-badge.camera-take {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #a7f3d0;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #d1fae5;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12);
     }
 
-    .camera-badge.camera-take .camera-icon {
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: 1px;
+    .camera-badge.camera-take .camera-icon-wrap {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+    }
+
+    .camera-badge.camera-take strong {
+      color: #6ee7b7;
     }
 
     .camera-badge.camera-risk {
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.18);
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      color: #ffe4e6;
+      box-shadow: 0 2px 10px rgba(244, 63, 94, 0.14);
     }
 
-    .camera-badge.camera-risk .camera-icon {
-      font-size: 16px;
-      line-height: 1;
+    .camera-badge.camera-risk .camera-icon-wrap {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fb7185;
+    }
+
+    .camera-badge.camera-risk strong {
+      color: #fda4af;
+    }
+
+    /* Address Pin Row */
+    .timeline-address-pin {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 11.5px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .timeline-address-pin:active {
+      transform: scale(0.98);
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .timeline-address-pin svg {
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       margin-top: 1px;
+      color: #38bdf8;
     }
 
     /* Timeline Items */
@@ -1861,7 +1916,51 @@ html_static_bgs += """    <div class="static-bg-overlay"></div>
   </div>
 """
 
-camera_rules = {'Chinatown (Yaowarat Road)': ('take', 'Weź R10 – kultowe neony, dynamiczny street photo i parujące woki na długim czasie naświetlania.'), 'Drink nad rzeką Chao Phraya': ('take', 'Weź R10 – nastrojowo oświetlona rzeka i barki nocą.'), 'Wielki Pałac Królewski & Wat Phra Kaew': ('take', 'Weź R10 – złote dachy, bogate mozaiki i rzeźby strażników Yaksha. Mistrzostwo dla matrycy R10.'), 'Wat Pho – Leżący Budda': ('take', 'Weź R10 – potężny 46-metrowy Budda i rzeźbione perłowe stopy.'), 'Przeprawa promem i Wat Arun (Świątynia Świtu)': ('take', 'Weź R10 – unikalne ceramiczne zdobienia i strome wieże nad rzeką.'), 'Prywatny rejs łodzią z długim ogonem (Khlongs)': ('risk', 'Ryzyko zalania R10 – woda z rzeki Chao Phraya pryska przy falach i mijaniu barek. Schowaj aparat do plecaka!'), 'Mahanakhon SkyWalk (314 m) na zachód słońca': ('take', 'Must-have dla R10 – złota godzina, zachód słońca nad drapaczami chmur i szklana platforma widokowa.'), 'Tichuca Rooftop Bar': ('take', 'Weź R10 – świecące neonowe drzewo i spektakularna nocna panorama Bangkoku.'), 'Wat Saket (Złota Góra / Golden Mount)': ('take', 'Weź R10 – 360° panorama starego Bangkoku ze szczytu zielonego wzgórza.'), 'Dom Jima Thompsona (Jim Thompson House)': ('take', 'Weź R10 – tradycyjna architektura z drewna tekowego w tropikalnym ogrodzie.'), 'Rejs lokalnym tramwajem po kanale Khlong Saen Saep': ('risk', 'Ryzyko zalania R10 – brudna woda z kanału chlapie przez plandeki. Schowaj aparat głęboko do torby!'), 'ICONSIAM & SookSiam (Obiad)': ('take', 'Weź R10 – kryty tradycyjny market i efektowne dekoracje wodne.'), 'Nocny targ Jodd Fairs Rama 9': ('take', 'Weź R10 – żywe kolory, street food i słynne żebra wulkaniczne (Leng Saap).'), 'Maeklong Railway Market (Targ na Torach)': ('take', 'Kadr życia dla R10 – pociąg przejeżdżający dosłownie centymetry od straganów i obiektywu!'), 'Świątynia Wat Tham Suea (Tiger Cave Temple)': ('take', 'Weź R10 – olbrzymi 18-metrowy złoty Budda i soczyście zielone pola ryżowe ze szczytu.'), 'Most na rzece Kwai w Kanchanaburi': ('take', 'Weź R10 – historyczna stalowa konstrukcja mostu i dżungla nad rzeką.'), 'Check-in w Hilltop Erawan Camp': ('take', 'Weź R10 – panoramiczny zachód słońca nad jeziorem Srinakarin i czyste, rozgwieżdżone niebo nocą.'), 'Park Narodowy Erawan (Wodospady 1–7)': ('risk', 'Wysokie ryzyko zalania R10 – pył wodny przy kaskadach, wilgoć, śliskie wapienie i kąpiele. R10 nie ma uszczelnień – zostaw w aucie lub zapakuj w worek wodoszczelny!'), 'Zapora Srinakarin & Punkt Widokowy': ('take', 'Weź R10 – ogromna tafla wody jeziora i zielone wzgórza Kanchanaburi.'), 'Check-in w Lake Hill Kanchanaburi Resort': ('risk', 'Ryzyko zalania R10 – na kajaki po głębokim jeziorze nie bierz aparatu bez twardego etui wodoodpornego!'), 'Check-in w Impiana Resort Chaweng Noi': ('take', 'Weź R10 – widok na turkusową Zatokę Tajlandzką i jasny piasek tuż pod palmami.'), 'Powitalna kolacja na piasku': ('take', 'Weź R10 – romantyczne latarnie i kolacja przy samym brzegu morza.'), 'Kąpiele i plażowanie na Chaweng Noi': ('risk', 'Ryzyko zalania R10 – słona morska woda i drobny piasek. Do fal wchodź tylko z telefonem / kamerą wodoodporną!'), 'Wielki Budda (Wat Phra Yai)': ('take', 'Weź R10 – 12-metrowy złoty Budda górujący nad morzem na tle błękitnego nieba.'), 'Wat Plai Laem – Świątynia na Jeziorze': ('take', 'Weź R10 – 18-ramienna bogini Guanyin na tafli jeziora, wspaniałe odbicia i kolory.'), 'Obiad w The Jungle Club z widokiem': ('take', 'Weź R10 – pocztówkowy, zapierający dech widok na całą zatokę Chaweng z 300 metrów.'), 'Skały Hin Ta & Hin Yai (Dziadek i Babcia)': ('take', 'Weź R10 – rzeźbione skały granitowe (zachowaj bezpieczny dystans od rozbijających się fal).'), "Fisherman's Village w Bophut": ('take', 'Weź R10 – klimatyczna drewniana uliczka handlowa i zachód słońca.'), "Coco Tam's & Fire Show na plaży": ('take', 'Must-have dla R10 – spektakularny taniec z ogniem i snopy iskier na plaży. Rewelacyjne zdjęcia w ruchu!'), 'Snorkeling wśród granitowych skał': ('risk', 'Ryzyko zalania R10 – wchodzenie do wody ze sprzętem ABC. Zostaw aparat w cieniu na plaży.'), 'Punkt widokowy Pha Jun Jaras (Koh Wua Talap)': ('take', 'Kadr całego wyjazdu dla R10 – panorama 42 wysp Ang Thong! (Uwaga: na czas rejsu schowaj w szczelny dry-bag).'), 'Szmaragdowa Laguna (Emerald Lake / Talay Nai)': ('take', 'Weź R10 – ukryte szmaragdowe jezioro wewnątrz krateru otoczonego klifami.'), 'Kajaki morskie i snorkeling w jaskiniach': ('risk', 'Ekstremalne ryzyko zalania R10 – morskie fale, woda w kajaku i przesiadki. Aparat bezwzględnie zostaw na pokładzie głównej łodzi!'), 'Plaża Mae Nam – Ucieczka od Zgiełku': ('take', 'Weź R10 – cicha, szeroka plaża bez tłumów, pochylone palmy kokosowe.'), 'Wodospady Na Muang 1 i 2': ('risk', 'Ryzyko zalania R10 – wilgoć, mgła wodna przy kaskadzie i śliskie, błotniste podejście w dżungli.'), 'Tarnim Magic Garden (Secret Buddha Garden)': ('take', 'Weź R10 – mistyczne kamienne rzeźby w chłodnej górskiej dżungli porośnięte mchem.'), 'Lunch w restauracji Giant Summit': ('take', 'Weź R10 – potężna panorama z najwyższego punktu widokowego wyspy.'), 'Zatoczka Coral Cove': ('risk', 'Ryzyko zalania R10 – silne fale rozbijające się o skały przy brzegu. Nie podchodź z aparatem blisko wody.'), 'Drink w Air Bar (InterContinental)': ('take', 'Najlepszy zachód słońca na Samui dla R10 – podwieszana platforma na klifie i niebo w odcieniach purpury.'), 'Samui Elephant Sanctuary (Etyczne Sanktuarium)': ('take', 'Must-have dla R10 – wspaniałe portrety słoni w naturalnym otoczeniu i kąpiele błotne.'), 'Warsztaty Gotowania Kuchni Tajskiej dla Par': ('take', 'Weź R10 – kolorowe świeże zioła, ogień z woka i wspólne pamiątkowe zdjęcia z żoną.'), 'The Dome at lebua: Toast w Sky Barze': ('take', 'Ikona Bangkoku dla R10 – złota kopuła lebua i morze świateł 250 m nad stolicą Tajlandii.'), 'Wykwintna Pożegnalna Kolacja': ('take', 'Weź R10 – elegancki wieczór i finałowe kadry z wyprawy życia.')}
+camera_rules = {
+    'Chinatown (Yaowarat Road)': ('take', 'Kultowe neony, dynamiczny street photo i parujące woki – wieczorne światło pięknie zagra na matrycy.'),
+    'Drink nad rzeką Chao Phraya': ('take', 'Nastrojowo oświetlona rzeka, odbicia świateł w wodzie i przepływające barki po zmroku.'),
+    'Wielki Pałac Królewski & Wat Phra Kaew': ('take', 'Złote dachy, misternie zdobione mozaiki i posągi strażników Yaksha – idealne miejsce na detale i szeroki kadr.'),
+    'Wat Pho – Leżący Budda': ('take', 'Monumentalny 46-metrowy Budda i perłowe zdobienia stóp robią ogromne wrażenie na zdjęciach.'),
+    'Przeprawa promem i Wat Arun (Świątynia Świtu)': ('take', 'Porcelanowe mozaiki i strzeliste wieże najpiękniej prezentują się w słonecznym świetle znad rzeki.'),
+    'Prywatny rejs łodzią z długim ogonem (Khlongs)': ('risk', 'Woda z rzeki potrafi mocno pryskać przy mijaniu łodzi. Lepiej schować aparat głęboko do plecaka i fotografować telefonem.'),
+    'Mahanakhon SkyWalk (314 m) na zachód słońca': ('take', 'Złota godzina nad panoramą drapaczy chmur i szklana platforma widokowa – jeden z najlepszych kadrów w Bangkoku.'),
+    'Tichuca Rooftop Bar': ('take', 'Świecące neonowe drzewo i nocna panorama miasta z dachu – świetny temat na wieczorne ujęcia.'),
+    'Wat Saket (Złota Góra / Golden Mount)': ('take', 'Widok 360° na dachy starego Bangkoku ze szczytu zielonego wzgórza i złota stupa w ciepłym słońcu.'),
+    'Dom Jima Thompsona (Jim Thompson House)': ('take', 'Tradycyjna architektura z drewna tekowego ukryta w bujnym, tropikalnym ogrodzie.'),
+    'Rejs lokalnym tramwajem po kanale Khlong Saen Saep': ('risk', 'Woda z kanału często chlapie przez burty i plandeki – ze względu na brak uszczelnień aparat powinien zostać bezpiecznie w torbie.'),
+    'ICONSIAM & SookSiam (Obiad)': ('take', 'Klimatyczny targ pod dachem stylizowany na pływający rynek, pełen kolorów i dekoracji wodnych.'),
+    'Nocny targ Jodd Fairs Rama 9': ('take', 'Żywe barwy straganów, para unosząca się znad stoisk i wieczorna energia miasta.'),
+    'Maeklong Railway Market (Targ na Torach)': ('take', 'Wyjątkowy kadr reporterski – pociąg przejeżdżający dosłownie o krok od kolorowych straganów i obiektywu.'),
+    'Świątynia Wat Tham Suea (Tiger Cave Temple)': ('take', 'Olbrzymi 18-metrowy złoty Budda oraz soczyście zielone pola ryżowe rozciągające się u stóp wzgórza.'),
+    'Most na rzece Kwai w Kanchanaburi': ('take', 'Historyczna stalowa konstrukcja mostu w otoczeniu dżungli i spokojnego nurtu rzeki.'),
+    'Check-in w Hilltop Erawan Camp': ('take', 'Panoramiczny zachód słońca nad jeziorem Srinakarin, a nocą czyste, rozgwieżdżone niebo nad górami.'),
+    'Park Narodowy Erawan (Wodospady 1–7)': ('risk', 'Przy kaskadach unosi się wodna mgiełka, kamienie są śliskie, a w planach są kąpiele. Bez uszczelnień R10 lepiej zostawić w aucie lub w szczelnym etui.'),
+    'Zapora Srinakarin & Punkt Widokowy': ('take', 'Rozległa tafla szmaragdowego jeziora i zielone pasma wzgórz Kanchanaburi.'),
+    'Check-in w Lake Hill Kanchanaburi Resort': ('risk', 'Podczas pływania kajakiem po głębokim jeziorze łatwo o zachlapanie – bez wodoszczelnego pokrowca aparat zostaje na brzegu.'),
+    'Check-in w Impiana Resort Chaweng Noi': ('take', 'Błękit Zatoki Tajlandzkiej, pochylone palmy i jasny piasek tuż przed wyjściem z pokoju.'),
+    'Powitalna kolacja na piasku': ('take', 'Romantyczne światło lampionów i kolacja nad samym brzegiem morza.'),
+    'Kąpiele i plażowanie na Chaweng Noi': ('risk', 'Słona morska woda i drobny piasek to najgorsze połączenie dla aparatu. Do wody warto wchodzić tylko z telefonem.'),
+    'Wielki Budda (Wat Phra Yai)': ('take', '12-metrowy złoty posąg górujący nad morzem – piękny kontrast złota i błękitnego nieba.'),
+    'Wat Plai Laem – Świątynia na Jeziorze': ('take', 'Barwna 18-ramienna bogini Guanyin na tafli jeziora daje bajkowe odbicia i mnóstwo detali.'),
+    'Obiad w The Jungle Club z widokiem': ('take', 'Pocztówkowa panorama całej zatoki Chaweng z wysokości 300 metrów – kadr jak z folderu.'),
+    'Skały Hin Ta & Hin Yai (Dziadek i Babcia)': ('take', 'Ciekawe formacje granitowe nad brzegiem morza – pamiętaj tylko, by zachować bezpieczny dystans od fal.'),
+    "Fisherman's Village w Bophut": ('take', 'Urokliwa drewniana uliczka, lampiony i ciepłe światło zachodzącego słońca nad zatoką.'),
+    "Coco Tam's & Fire Show na plaży": ('take', 'Spektakularny pokaz tańca z ogniem i snopy iskier na tle nocnej plaży – świetne pole do zabawy czasem naświetlania.'),
+    'Snorkeling wśród granitowych skał': ('risk', 'Wchodzenie do wody ze sprzętem do pływania – na ten czas aparat powinien odpoczywać bezpiecznie w cieniu na plaży.'),
+    'Punkt widokowy Pha Jun Jaras (Koh Wua Talap)': ('take', 'Widok na 42 szmaragdowe wyspy archipelagu Ang Thong – na czas rejsu łodzią schowaj jednak aparat do szczelnego dry-baga.'),
+    'Szmaragdowa Laguna (Emerald Lake / Talay Nai)': ('take', 'Ukryte szmaragdowe jezioro wewnątrz zielonego krateru otoczonego wapiennymi klifami.'),
+    'Kajaki morskie i snorkeling w jaskiniach': ('risk', 'Fale na otwartym morzu, woda w kokpicie i przesiadki między łodziami. Aparat bezpieczniej zostawić na głównym pokładzie.'),
+    'Plaża Mae Nam – Ucieczka od Zgiełku': ('take', 'Spokojna, szeroka plaża bez tłumów i malowniczo pochylone palmy kokosowe.'),
+    'Wodospady Na Muang 1 i 2': ('risk', 'W dżungli panuje duża wilgoć, przy kaskadzie pryska woda, a podejście bywa błotniste i śliskie.'),
+    'Tarnim Magic Garden (Secret Buddha Garden)': ('take', 'Tajemnicze kamienne rzeźby porośnięte mchem w chłodnej, górskiej dżungli.'),
+    'Lunch w restauracji Giant Summit': ('take', 'Rozległa panorama zielonej wyspy i morza z jednego z najwyższych punktów na Samui.'),
+    'Zatoczka Coral Cove': ('risk', 'Fale często rozbijają się wysoko o przybrzeżne skały – lepiej nie ryzykować podejścia z aparatem blisko linii wody.'),
+    'Drink w Air Bar (InterContinental)': ('take', 'Jeden z najpiękniejszych zachodów słońca na wyspie – podwieszany taras na klifie i niebo w odcieniach purpury.'),
+    'Samui Elephant Sanctuary (Etyczne Sanktuarium)': ('take', 'Naturalne portrety słoni z bliskiej odległości w otoczeniu zieleni dżungli.'),
+    'Warsztaty Gotowania Kuchni Tajskiej dla Par': ('take', 'Kolorowe przyprawy, płomienie z woka i wspólne ujęcia z gotowania we dwoje.'),
+    'The Dome at lebua: Toast w Sky Barze': ('take', 'Złota kopuła lebua i morze świateł Bangkoku 250 metrów pod stopami – finałowy kadr wyjazdu.'),
+    'Wykwintna Pożegnalna Kolacja': ('take', 'Elegancki wieczór pod gwiazdami i ostatnie pamiątkowe ujęcia z podróży.')
+}
 
 html_body_slides = ""
 for idx, s in enumerate(slides_data):
@@ -1983,8 +2082,20 @@ for idx, s in enumerate(slides_data):
         <div class="timeline-container">
 """
         for it in s["items"]:
-            encoded_query = it["query"].replace(" ", "+")
+            encoded_query = urllib.parse.quote_plus(it["query"])
             maps_url = f"https://www.google.com/maps/search/?api=1&query={encoded_query}"
+
+            address_pin_html = ""
+            if it.get("address"):
+                address_pin_html = f'''
+            <a href="{maps_url}" target="_blank" rel="noopener" class="timeline-address-pin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>{it["address"]}</span>
+            </a>'''
+
             # Check camera recommendation for Canon R10
             cam_badge_html = ""
             for rule_title, (cam_type, cam_note) in camera_rules.items():
@@ -1992,14 +2103,26 @@ for idx, s in enumerate(slides_data):
                     if cam_type == "take":
                         cam_badge_html = f'''
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> {cam_note}</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>{cam_note}</div>
             </div>'''
                     else:
                         cam_badge_html = f'''
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> {cam_note}</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>{cam_note}</div>
             </div>'''
                     break
 
@@ -2010,7 +2133,7 @@ for idx, s in enumerate(slides_data):
               <span class="timeline-price-tag">{it["price"]}</span>
             </div>
             <h3 class="timeline-title">{it["title"]}</h3>
-            <p class="timeline-desc">{it["desc"]}</p>{cam_badge_html}
+            <p class="timeline-desc">{it["desc"]}</p>{address_pin_html}{cam_badge_html}
             <div class="timeline-tip-box">
               <span>💡</span>
               <div>{it["tip"]}</div>
@@ -2299,7 +2422,7 @@ html_drawer_and_script += """
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=19')
+        navigator.serviceWorker.register('./sw.js?v=20')
           .then(reg => {
             console.log('SW registered');
             reg.update();

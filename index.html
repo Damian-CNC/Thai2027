@@ -612,8 +612,8 @@
     .camera-badge {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 14px;
       font-size: 12px;
       line-height: 1.45;
@@ -624,34 +624,87 @@
 
     .camera-badge strong {
       font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    .camera-badge .camera-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .camera-badge .camera-icon-wrap svg {
+      width: 17px;
+      height: 17px;
     }
 
     .camera-badge.camera-take {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #a7f3d0;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #d1fae5;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12);
     }
 
-    .camera-badge.camera-take .camera-icon {
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: 1px;
+    .camera-badge.camera-take .camera-icon-wrap {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+    }
+
+    .camera-badge.camera-take strong {
+      color: #6ee7b7;
     }
 
     .camera-badge.camera-risk {
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.18);
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      color: #ffe4e6;
+      box-shadow: 0 2px 10px rgba(244, 63, 94, 0.14);
     }
 
-    .camera-badge.camera-risk .camera-icon {
-      font-size: 16px;
-      line-height: 1;
+    .camera-badge.camera-risk .camera-icon-wrap {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fb7185;
+    }
+
+    .camera-badge.camera-risk strong {
+      color: #fda4af;
+    }
+
+    /* Address Pin Row */
+    .timeline-address-pin {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 11.5px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .timeline-address-pin:active {
+      transform: scale(0.98);
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .timeline-address-pin svg {
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       margin-top: 1px;
+      color: #38bdf8;
     }
 
     /* Timeline Items */
@@ -1083,7 +1136,7 @@
               <div>Hotel ma świetny basen na dachu i bar Rainforest.</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Mövenpick+Hotel+Sukhumvit+15+Bangkok" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick+Hotel+Sukhumvit+15+Bangkok" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -1098,8 +1151,13 @@
             <h3 class="timeline-title">Chinatown (Yaowarat Road)</h3>
             <p class="timeline-desc">Zderzenie z kulinarną stolicą świata: feeria neonów, kłęby pary z woków, pieczone krewetki, Pad Thai i deser ze słodkiego mango ze sticky rice.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – kultowe neony, dynamiczny street photo i parujące woki na długim czasie naświetlania.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Kultowe neony, dynamiczny street photo i parujące woki – wieczorne światło pięknie zagra na matrycy.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1121,8 +1179,13 @@
             <h3 class="timeline-title">Drink nad rzeką Chao Phraya</h3>
             <p class="timeline-desc">Powitalny koktajl w nadrzecznym barze (np. Eagle Cafe / The Deck) z widokiem na podświetloną majestatyczną iglicę Wat Arun odbijającą się w rzece.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – nastrojowo oświetlona rzeka i barki nocą.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Nastrojowo oświetlona rzeka, odbicia świateł w wodzie i przepływające barki po zmroku.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1184,8 +1247,13 @@
             <h3 class="timeline-title">Wielki Pałac Królewski & Wat Phra Kaew</h3>
             <p class="timeline-desc">Najświętsze miejsce w Tajlandii ze słynnym Szmaragdowym Buddą. Przybycie na 08:30 gwarantuje brak upału i autokarów z turystami.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – złote dachy, bogate mozaiki i rzeźby strażników Yaksha. Mistrzostwo dla matrycy R10.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Złote dachy, misternie zdobione mozaiki i posągi strażników Yaksha – idealne miejsce na detale i szeroki kadr.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1207,8 +1275,13 @@
             <h3 class="timeline-title">Wat Pho – Leżący Budda</h3>
             <p class="timeline-desc">46-metrowy monumentalny posąg pokryty płatkowym złotem oraz historyczna kolebka masażu tajskiego.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – potężny 46-metrowy Budda i rzeźbione perłowe stopy.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Monumentalny 46-metrowy Budda i perłowe zdobienia stóp robią ogromne wrażenie na zdjęciach.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1230,8 +1303,13 @@
             <h3 class="timeline-title">Przeprawa promem i Wat Arun (Świątynia Świtu)</h3>
             <p class="timeline-desc">Krótki rejs promem rzecznym (5 THB) na drugi brzeg rzeki. Spacer wokół wieży prang zdobionej potłuczoną chińską porcelaną.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – unikalne ceramiczne zdobienia i strome wieże nad rzeką.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Porcelanowe mozaiki i strzeliste wieże najpiękniej prezentują się w słonecznym świetle znad rzeki.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1253,8 +1331,15 @@
             <h3 class="timeline-title">Prywatny rejs łodzią z długim ogonem (Khlongs)</h3>
             <p class="timeline-desc">Wyprawa w labirynt kanałów Thonburi. Zobaczycie tradycyjne drewniane domy na palach oraz gigantycznego 69-metrowego Złotego Buddę w Wat Paknam z wody.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – woda z rzeki Chao Phraya pryska przy falach i mijaniu barek. Schowaj aparat do plecaka!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Woda z rzeki potrafi mocno pryskać przy mijaniu łodzi. Lepiej schować aparat głęboko do plecaka i fotografować telefonem.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1276,8 +1361,13 @@
             <h3 class="timeline-title">Mahanakhon SkyWalk (314 m) na zachód słońca</h3>
             <p class="timeline-desc">Wjazd na najwyższy punkt widokowy Bangkoku ze szklaną podłogą zawieszoną w chmurach. Spektakularny zachód słońca.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Must-have dla R10 – złota godzina, zachód słońca nad drapaczami chmur i szklana platforma widokowa.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Złota godzina nad panoramą drapaczy chmur i szklana platforma widokowa – jeden z najlepszych kadrów w Bangkoku.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1299,8 +1389,13 @@
             <h3 class="timeline-title">Tichuca Rooftop Bar</h3>
             <p class="timeline-desc">Słynny bar na 46. piętrze z pulsującym, świecącym drzewem z filmu Avatar i panoramicznym widokiem na drapacze chmur Sukhumvit.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – świecące neonowe drzewo i spektakularna nocna panorama Bangkoku.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Świecące neonowe drzewo i nocna panorama miasta z dachu – świetny temat na wieczorne ujęcia.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1362,8 +1457,13 @@
             <h3 class="timeline-title">Wat Saket (Złota Góra / Golden Mount)</h3>
             <p class="timeline-desc">Wspinaczka po 344 schodkach otoczonych mgiełką wodną i dzwonami modlitewnymi na szczyt sztucznego wzgórza z widokiem 360° na panoramę miasta.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – 360° panorama starego Bangkoku ze szczytu zielonego wzgórza.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Widok 360° na dachy starego Bangkoku ze szczytu zielonego wzgórza i złota stupa w ciepłym słońcu.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1385,8 +1485,13 @@
             <h3 class="timeline-title">Dom Jima Thompsona (Jim Thompson House)</h3>
             <p class="timeline-desc">Kompleks zabytkowych domów z ciemnego drewna tekowego pośród bujnego ogrodu w centrum metropolii, związany z tajemniczym zniknięciem twórcy tajskiego jedwabiu.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – tradycyjna architektura z drewna tekowego w tropikalnym ogrodzie.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Tradycyjna architektura z drewna tekowego ukryta w bujnym, tropikalnym ogrodzie.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1408,8 +1513,15 @@
             <h3 class="timeline-title">Rejs lokalnym tramwajem po kanale Khlong Saen Saep</h3>
             <p class="timeline-desc">Ekscytujący przejazd szybką łodzią kanałową – autentyczny transport mieszkańców Bangkoku pozwalający błyskawicznie ominąć miejskie korki.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – brudna woda z kanału chlapie przez plandeki. Schowaj aparat głęboko do torby!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Woda z kanału często chlapie przez burty i plandeki – ze względu na brak uszczelnień aparat powinien zostać bezpiecznie w torbie.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1431,8 +1543,13 @@
             <h3 class="timeline-title">ICONSIAM & SookSiam (Obiad)</h3>
             <p class="timeline-desc">Jeden z najbardziej spektakularnych kompleksów świata. Wewnątrz znajduje się klimatyzowany pływający targ ze specjałami ze wszystkich regionów Tajlandii.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – kryty tradycyjny market i efektowne dekoracje wodne.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Klimatyczny targ pod dachem stylizowany na pływający rynek, pełen kolorów i dekoracji wodnych.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1458,7 +1575,7 @@
               <div>Czekoladowe fontanny, owoce i ciasta codziennie o 16:00!</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Mövenpick+Hotel+Sukhumvit+15+Bangkok" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick+Hotel+Sukhumvit+15+Bangkok" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -1473,8 +1590,13 @@
             <h3 class="timeline-title">Nocny targ Jodd Fairs Rama 9</h3>
             <p class="timeline-desc">Tętniący życiem nocny targ słynący z gigantycznych żeberek wieprzowych w pikantnym bulionie (Leng Saap) i owocowych smoothie.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – żywe kolory, street food i słynne żebra wulkaniczne (Leng Saap).</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Żywe barwy straganów, para unosząca się znad stoisk i wieczorna energia miasta.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1549,17 +1671,24 @@
 
           <div class="timeline-card">
             <div class="timeline-card-header">
-              <span class="time-badge">08:15</span>
+              <span class="time-badge">08:00</span>
               <span class="timeline-price-tag">Wynajem auta</span>
             </div>
             <h3 class="timeline-title">Odbiór samochodu & Start trasy na zachód</h3>
-            <p class="timeline-desc">Formalności w wypożyczalni (wymagane Międzynarodowe Prawo Jazdy Konwencja 1949 r., paszport, karta kredytowa). Ruszamy w trasę!</p>
+            <p class="timeline-desc">Odbiór: wtorek, 12 stycznia o 08:00 • Biuro otwarte 00:01–23:59 (hala przylotów między wyjściami 7 i 8). Wymagane: Międzynarodowe Prawo Jazdy (Konwencja 1949), paszport i karta kredytowa.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport%2C+International+Arrival+Hall%2C+Between+gate+7%268%2C+999+Moo+1%2C+Nong+Prue%2C+Bang+Phli+District%2C+Samut+Prakan+10540" target="_blank" rel="noopener" class="timeline-address-pin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540</span>
+            </a>
             <div class="timeline-tip-box">
               <span>💡</span>
               <div>Ruch lewostronny – automatyczna skrzynia biegów bardzo ułatwia jazdę.</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Car+Rental" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport%2C+International+Arrival+Hall%2C+Between+gate+7%268%2C+999+Moo+1%2C+Nong+Prue%2C+Bang+Phli+District%2C+Samut+Prakan+10540" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -1574,8 +1703,13 @@
             <h3 class="timeline-title">Maeklong Railway Market (Targ na Torach)</h3>
             <p class="timeline-desc">Kultowy targ, gdzie tory kolejowe biegną przez środek stoisk warzywnych. Na dźwięk syreny kupcy w ułamku sekundy składają markizy, a pociąg ociera się o arbuzy.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Kadr życia dla R10 – pociąg przejeżdżający dosłownie centymetry od straganów i obiektywu!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Wyjątkowy kadr reporterski – pociąg przejeżdżający dosłownie o krok od kolorowych straganów i obiektywu.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1597,8 +1731,13 @@
             <h3 class="timeline-title">Świątynia Wat Tham Suea (Tiger Cave Temple)</h3>
             <p class="timeline-desc">Jedna z najbardziej fotogenicznych świątyń Tajlandii. Olbrzymi, lśniący w słońcu Złoty Budda wznosi się na szczycie wzgórza pośród szmaragdowych pól ryżowych.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – olbrzymi 18-metrowy złoty Budda i soczyście zielone pola ryżowe ze szczytu.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Olbrzymi 18-metrowy złoty Budda oraz soczyście zielone pola ryżowe rozciągające się u stóp wzgórza.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1620,8 +1759,13 @@
             <h3 class="timeline-title">Most na rzece Kwai w Kanchanaburi</h3>
             <p class="timeline-desc">Słynny historyczny most Kolei Śmierci. Spacer po torach i nadrzeczny obiad w pływającej restauracji nad rzeką Kwai.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – historyczna stalowa konstrukcja mostu i dżungla nad rzeką.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Historyczna stalowa konstrukcja mostu w otoczeniu dżungli i spokojnego nurtu rzeki.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1662,8 +1806,13 @@
             <h3 class="timeline-title">Check-in w Hilltop Erawan Camp</h3>
             <p class="timeline-desc">Powitanie w luksusowym namiocie glampingowym / domku na zboczu wzgórza. Zachód słońca nad jeziorem Srinakarin, kolacja pod gwiazdami i cisza natury.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – panoramiczny zachód słońca nad jeziorem Srinakarin i czyste, rozgwieżdżone niebo nocą.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Panoramiczny zachód słońca nad jeziorem Srinakarin, a nocą czyste, rozgwieżdżone niebo nad górami.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1725,8 +1874,15 @@
             <h3 class="timeline-title">Park Narodowy Erawan (Wodospady 1–7)</h3>
             <p class="timeline-desc">Wejście o 08:00 – zanim przyjadą wycieczki z Bangkoku! 7 poziomów kaskad wapiennych z krystaliczną szmaragdową wodą. Kąpiel w naturalnych basenach z rybkami.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Wysokie ryzyko zalania R10 – pył wodny przy kaskadach, wilgoć, śliskie wapienie i kąpiele. R10 nie ma uszczelnień – zostaw w aucie lub zapakuj w worek wodoszczelny!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Przy kaskadach unosi się wodna mgiełka, kamienie są śliskie, a w planach są kąpiele. Bez uszczelnień R10 lepiej zostawić w aucie lub w szczelnym etui.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1767,8 +1923,13 @@
             <h3 class="timeline-title">Zapora Srinakarin & Punkt Widokowy</h3>
             <p class="timeline-desc">Zaledwie 10 minut od Erawanu. Potężna zapora hydroelektryczna z zadbanym ogrodem i spektakularną panoramą jeziora pośród zielonych gór.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – ogromna tafla wody jeziora i zielone wzgórza Kanchanaburi.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Rozległa tafla szmaragdowego jeziora i zielone pasma wzgórz Kanchanaburi.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1809,8 +1970,15 @@
             <h3 class="timeline-title">Check-in w Lake Hill Kanchanaburi Resort</h3>
             <p class="timeline-desc">Przyjazd do Waszego drugiego resortu w Tha Kradan. Pokoje tuż nad taflą wody.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – na kajaki po głębokim jeziorze nie bierz aparatu bez twardego etui wodoodpornego!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Podczas pływania kajakiem po głębokim jeziorze łatwo o zachlapanie – bez wodoszczelnego pokrowca aparat zostaje na brzegu.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1908,13 +2076,20 @@
               <span class="timeline-price-tag">Rozliczenie wypożyczalni</span>
             </div>
             <h3 class="timeline-title">Zwrot samochodu na lotnisku BKK</h3>
-            <p class="timeline-desc">Oddanie kluczyków w wypożyczalni, szybki protokół zwrotu i przejście schodami ruchomymi do hali odlotów krajowych.</p>
+            <p class="timeline-desc">Zwrot samochodu do godz. 13:00 (czwartek, 14 stycznia) • Biuro otwarte 00:01–23:59 (hala przylotów między wyjściami 7 i 8). Szybki protokół zwrotu i przejście do hali odlotów.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport%2C+International+Arrival+Hall%2C+Between+gate+7%268%2C+999+Moo+1%2C+Nong+Prue%2C+Bang+Phli+District%2C+Samut+Prakan+10540" target="_blank" rel="noopener" class="timeline-address-pin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Suvarnabhumi Airport, International Arrival Hall, Between gate 7&8, 999 Moo 1, Nong Prue, Bang Phli District, Samut Prakan 10540</span>
+            </a>
             <div class="timeline-tip-box">
               <span>💡</span>
               <div>Zatankujcie auto do pełna na stacji benzynowej tuż przed lotniskiem.</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Car+Rental" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport%2C+International+Arrival+Hall%2C+Between+gate+7%268%2C+999+Moo+1%2C+Nong+Prue%2C+Bang+Phli+District%2C+Samut+Prakan+10540" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -1967,8 +2142,13 @@
             <h3 class="timeline-title">Check-in w Impiana Resort Chaweng Noi</h3>
             <p class="timeline-desc">Zameldowanie w Waszym resorcie. Powitanie chłodnym ręcznikiem i świeżym napojem.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – widok na turkusową Zatokę Tajlandzką i jasny piasek tuż pod palmami.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Błękit Zatoki Tajlandzkiej, pochylone palmy i jasny piasek tuż przed wyjściem z pokoju.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -1990,8 +2170,13 @@
             <h3 class="timeline-title">Powitalna kolacja na piasku</h3>
             <p class="timeline-desc">Szum ciepłych fal, świeży kokos i kolacja przy świecach na plaży Chaweng Noi.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – romantyczne latarnie i kolacja przy samym brzegu morza.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Romantyczne światło lampionów i kolacja nad samym brzegiem morza.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2072,8 +2257,15 @@
             <h3 class="timeline-title">Kąpiele i plażowanie na Chaweng Noi</h3>
             <p class="timeline-desc">Chaweng Noi słynie z braku ostrych koralowców i łagodnego wejścia do głębokiej wody. Cudowny, jasny piasek i ciepłe morze.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – słona morska woda i drobny piasek. Do fal wchodź tylko z telefonem / kamerą wodoodporną!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Słona morska woda i drobny piasek to najgorsze połączenie dla aparatu. Do wody warto wchodzić tylko z telefonem.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2173,8 +2365,13 @@
             <h3 class="timeline-title">Wielki Budda (Wat Phra Yai)</h3>
             <p class="timeline-desc">12-metrowy Złoty Budda wznoszący się na małej wysepce połączonej z lądem groblą. Święte miejsce mieszkańców wyspy.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – 12-metrowy złoty Budda górujący nad morzem na tle błękitnego nieba.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>12-metrowy złoty posąg górujący nad morzem – piękny kontrast złota i błękitnego nieba.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2196,8 +2393,13 @@
             <h3 class="timeline-title">Wat Plai Laem – Świątynia na Jeziorze</h3>
             <p class="timeline-desc">Kolorowy kompleks świątynny ze spektakularną 18-ramienną statuą Bogini Guanyin wznoszącą się pośrodku jeziora.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – 18-ramienna bogini Guanyin na tafli jeziora, wspaniałe odbicia i kolory.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Barwna 18-ramienna bogini Guanyin na tafli jeziora daje bajkowe odbicia i mnóstwo detali.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2219,8 +2421,13 @@
             <h3 class="timeline-title">Obiad w The Jungle Club z widokiem</h3>
             <p class="timeline-desc">Słynna restauracja zawieszona na zboczu góry nad Chaweng. Pufy, leżaki i zapierająca dech panorama całej zatoki.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – pocztówkowy, zapierający dech widok na całą zatokę Chaweng z 300 metrów.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Pocztówkowa panorama całej zatoki Chaweng z wysokości 300 metrów – kadr jak z folderu.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2242,8 +2449,13 @@
             <h3 class="timeline-title">Skały Hin Ta & Hin Yai (Dziadek i Babcia)</h3>
             <p class="timeline-desc">Słynne formacje skalne uformowane przez naturę w Lamai. Przy wejściu targowisko z lokalnymi słodyczami.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – rzeźbione skały granitowe (zachowaj bezpieczny dystans od rozbijających się fal).</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Ciekawe formacje granitowe nad brzegiem morza – pamiętaj tylko, by zachować bezpieczny dystans od fal.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2265,15 +2477,20 @@
             <h3 class="timeline-title">Fisherman's Village w Bophut</h3>
             <p class="timeline-desc">Nastrojowy deptak w dawnej osadzie rybackiej z drewnianą architekturą, butikami i nadrzecznymi restauracjami.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – klimatyczna drewniana uliczka handlowa i zachód słońca.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Urokliwa drewniana uliczka, lampiony i ciepłe światło zachodzącego słońca nad zatoką.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
               <div>Cudowna atmosfera na wieczorny spacer.</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Fisherman's+Village+Bophut" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fisherman%27s+Village+Bophut" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -2288,15 +2505,20 @@
             <h3 class="timeline-title">Coco Tam's & Fire Show na plaży</h3>
             <p class="timeline-desc">Kultowy klub plażowy z pufami i hamakami na piasku. Widowiskowy, profesjonalny taniec z ogniem nad brzegiem morza.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Must-have dla R10 – spektakularny taniec z ogniem i snopy iskier na plaży. Rewelacyjne zdjęcia w ruchu!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Spektakularny pokaz tańca z ogniem i snopy iskier na tle nocnej plaży – świetne pole do zabawy czasem naświetlania.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
               <div>Pokazy ognia odbywają się o 21:00 i 22:30 – spektakl jest oszałamiający!</div>
             </div>
             <div class="timeline-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=Coco+Tam's+Bophut" target="_blank" rel="noopener" class="maps-btn">
+              <a href="https://www.google.com/maps/search/?api=1&query=Coco+Tam%27s+Bophut" target="_blank" rel="noopener" class="maps-btn">
                 <span>📍</span>
                 <span>Otwórz w Google Maps</span>
               </a>
@@ -2370,8 +2592,15 @@
             <h3 class="timeline-title">Snorkeling wśród granitowych skał</h3>
             <p class="timeline-desc">Wystarczy założyć maskę i zanurzyć się tuż przy brzegu – wokół głazów pływają setki kolorowych rybek i ławice morskich stworzeń.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – wchodzenie do wody ze sprzętem ABC. Zostaw aparat w cieniu na plaży.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Wchodzenie do wody ze sprzętem do pływania – na ten czas aparat powinien odpoczywać bezpiecznie w cieniu na plaży.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2490,8 +2719,13 @@
             <h3 class="timeline-title">Punkt widokowy Pha Jun Jaras (Koh Wua Talap)</h3>
             <p class="timeline-desc">Wejście drewnianymi schodkami na szczyt wyspy – z platformy roztacza się jeden z najbardziej pocztówkowych widoków w Azji na 42 wapienne wyspy.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Kadr całego wyjazdu dla R10 – panorama 42 wysp Ang Thong! (Uwaga: na czas rejsu schowaj w szczelny dry-bag).</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Widok na 42 szmaragdowe wyspy archipelagu Ang Thong – na czas rejsu łodzią schowaj jednak aparat do szczelnego dry-baga.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2513,8 +2747,13 @@
             <h3 class="timeline-title">Szmaragdowa Laguna (Emerald Lake / Talay Nai)</h3>
             <p class="timeline-desc">Przejście na wyspę Koh Mae Ko. Schody prowadzą do ukrytego w starym kraterze jeziora o jaskrawozielonej, szmaragdowej barwie.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – ukryte szmaragdowe jezioro wewnątrz krateru otoczonego klifami.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Ukryte szmaragdowe jezioro wewnątrz zielonego krateru otoczonego wapiennymi klifami.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2536,8 +2775,15 @@
             <h3 class="timeline-title">Kajaki morskie i snorkeling w jaskiniach</h3>
             <p class="timeline-desc">Pływanie dwuosobowym kajakiem wzdłuż wapiennych klifów krasowych i snorkeling nad rafą pełną koralowców.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ekstremalne ryzyko zalania R10 – morskie fale, woda w kajaku i przesiadki. Aparat bezwzględnie zostaw na pokładzie głównej łodzi!</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Fale na otwartym morzu, woda w kokpicie i przesiadki między łodziami. Aparat bezpieczniej zostawić na głównym pokładzie.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2637,8 +2883,13 @@
             <h3 class="timeline-title">Plaża Mae Nam – Ucieczka od Zgiełku</h3>
             <p class="timeline-desc">Przejazd na plażę Mae Nam na północy wyspy. Szeroka, spokojna plaża z głębszą wodą i pięknym widokiem na góry wyspy Koh Phangan.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – cicha, szeroka plaża bez tłumów, pochylone palmy kokosowe.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Spokojna, szeroka plaża bez tłumów i malowniczo pochylone palmy kokosowe.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2719,8 +2970,15 @@
             <h3 class="timeline-title">Wodospady Na Muang 1 i 2</h3>
             <p class="timeline-desc">Trekking przez las deszczowy do majestatycznych wodospadów spływających po fioletowych skałach. Kąpiel w chłodnym, naturalnym basenie pod kaskadą.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – wilgoć, mgła wodna przy kaskadzie i śliskie, błotniste podejście w dżungli.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>W dżungli panuje duża wilgoć, przy kaskadzie pryska woda, a podejście bywa błotniste i śliskie.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2742,8 +3000,13 @@
             <h3 class="timeline-title">Tarnim Magic Garden (Secret Buddha Garden)</h3>
             <p class="timeline-desc">Mistyczny ogród rzeźb ukryty wysoko na najwyższych wzgórzach wyspy pośród mgieł i dżungli. Stworzony przez 77-letniego mnicha i farmera.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – mistyczne kamienne rzeźby w chłodnej górskiej dżungli porośnięte mchem.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Tajemnicze kamienne rzeźby porośnięte mchem w chłodnej, górskiej dżungli.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2765,8 +3028,13 @@
             <h3 class="timeline-title">Lunch w restauracji Giant Summit</h3>
             <p class="timeline-desc">Posiłek w restauracji zawieszonej nad przepaścią z widokiem na południowy kraniec wyspy i sąsiednie wysepki.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – potężna panorama z najwyższego punktu widokowego wyspy.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Rozległa panorama zielonej wyspy i morza z jednego z najwyższych punktów na Samui.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2847,8 +3115,15 @@
             <h3 class="timeline-title">Zatoczka Coral Cove</h3>
             <p class="timeline-desc">Mała, urocza zatoczka wciśnięta między skaliste cyple. Płytka, szmaragdowa woda, głazy i cień palm.</p>
             <div class="camera-badge camera-risk">
-              <span class="camera-icon">🚫📷</span>
-              <div><strong>Ryzyko zalania R10:</strong> Ryzyko zalania R10 – silne fale rozbijające się o skały przy brzegu. Nie podchodź z aparatem blisko wody.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                  <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/>
+                  <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/>
+                  <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – lepiej schować</strong>Fale często rozbijają się wysoko o przybrzeżne skały – lepiej nie ryzykować podejścia z aparatem blisko linii wody.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2889,8 +3164,13 @@
             <h3 class="timeline-title">Drink w Air Bar (InterContinental)</h3>
             <p class="timeline-desc">Elegancki taras zawieszony na klifie nad morzem. Muzyka na żywo i widok na mieniące się purpurą i złotem morze.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Najlepszy zachód słońca na Samui dla R10 – podwieszana platforma na klifie i niebo w odcieniach purpury.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Jeden z najpiękniejszych zachodów słońca na wyspie – podwieszany taras na klifie i niebo w odcieniach purpury.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2971,8 +3251,13 @@
             <h3 class="timeline-title">Samui Elephant Sanctuary (Etyczne Sanktuarium)</h3>
             <p class="timeline-desc">Certyfikowany rezerwat ratujący słonie z niewoli. Przygotowywanie kul witaminowych, karmienie bananami z ręki, wspólny spacer przez dżunglę i podglądanie ich kąpieli w błocie.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Must-have dla R10 – wspaniałe portrety słoni w naturalnym otoczeniu i kąpiele błotne.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Naturalne portrety słoni z bliskiej odległości w otoczeniu zieleni dżungli.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -2994,8 +3279,13 @@
             <h3 class="timeline-title">Warsztaty Gotowania Kuchni Tajskiej dla Par</h3>
             <p class="timeline-desc">Prywatna lekcja z szefem kuchni: wizyta na targu po zioła, gotowanie autentycznego Pad Thaia, zupy Tom Kha Gai i mango sticky rice.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – kolorowe świeże zioła, ogień z woka i wspólne pamiątkowe zdjęcia z żoną.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Kolorowe przyprawy, płomienie z woka i wspólne ujęcia z gotowania we dwoje.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -3152,8 +3442,13 @@
             <h3 class="timeline-title">The Dome at lebua: Toast w Sky Barze</h3>
             <p class="timeline-desc">Wjazd na 63. piętro pod słynną Złotą Kopułę. Toast kieliszkiem szampana na otwartej platformie zawieszonej setki metrów nad ziemią o zachodzie słońca.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Ikona Bangkoku dla R10 – złota kopuła lebua i morze świateł 250 m nad stolicą Tajlandii.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Złota kopuła lebua i morze świateł Bangkoku 250 metrów pod stopami – finałowy kadr wyjazdu.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -3175,8 +3470,13 @@
             <h3 class="timeline-title">Wykwintna Pożegnalna Kolacja</h3>
             <p class="timeline-desc">Królewski finał podróży pod rozgwieżdżonym niebem Bangkoku. Wspomnienia, które zostaną z Wami na całe życie.</p>
             <div class="camera-badge camera-take">
-              <span class="camera-icon">📷</span>
-              <div><strong>Aparat R10:</strong> Weź R10 – elegancki wieczór i finałowe kadry z wyprawy życia.</div>
+              <span class="camera-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </span>
+              <div><strong>Canon R10 – warto zabrać</strong>Elegancki wieczór pod gwiazdami i ostatnie pamiątkowe ujęcia z podróży.</div>
             </div>
             <div class="timeline-tip-box">
               <span>💡</span>
@@ -3692,7 +3992,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=19')
+        navigator.serviceWorker.register('./sw.js?v=20')
           .then(reg => {
             console.log('SW registered');
             reg.update();
